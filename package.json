@@ -1,0 +1,8 @@
+{
+  "name": "briefready",
+  "version": "1.0.0",
+  "description": "BriefReady turns a vague project request into an honest, editable brief.",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node tests/run.js" },
+  "engines": { "node": ">=18" }
+}

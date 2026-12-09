@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady: turn a vague request into a brief everyone can trust</title>
+<meta name="description" content="Paste a client's project request. BriefReady separates confirmed facts from unclear wording and missing decisions, quotes the exact words, and drafts a brief, checklist and client questions.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="nav"><div class="brand"><span class="logo" aria-hidden="true">B</span>BriefReady</div><span class="pill">Lone Byte · CodeAstra India 2026</span></div>
+    <h1>Turn a vague request into a brief everyone can trust</h1>
+    <p class="lead">Paste what the client sent. BriefReady separates confirmed facts from unclear wording and missing decisions, quotes their exact words, and shows what to ask next.</p>
+    <ul class="badges"><li>Every point quote-verified</li><li>No invented facts</li><li>Nothing stored</li></ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card input" aria-labelledby="in-h">
+    <h2 id="in-h">Paste the client's request</h2>
+    <label for="request" class="sr">Project request</label>
+    <textarea id="request" rows="5" maxlength="6000" placeholder="Example: Build a modern website quickly. We sell handmade candles and need it before Diwali."></textarea>
+    <div class="row">
+      <button id="analyse" class="btn primary" type="button">Analyse request</button>
+      <span class="muted small">Try an example:</span>
+      <button class="btn ghost ex" type="button" data-ex="0">Vague</button>
+      <button class="btn ghost ex" type="button" data-ex="1">Detailed</button>
+      <button class="btn ghost ex" type="button" data-ex="2">Gym app</button>
+      <span id="count" class="muted small right">0 / 6000</span>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="results" hidden>
+    <div id="warn" class="warn" hidden></div>
+    <div class="dash">
+      <section class="card s4" aria-label="Readiness">
+        <h3>Brief readiness</h3>
+        <div class="score">
+          <div class="ring" id="ring" role="img" aria-label="Readiness score"><span id="scoreNum">0</span></div>
+          <div><div id="scoreLabel" class="big"></div><div id="scoreDelta" class="small"></div></div>
+        </div>
+        <div id="journey" class="journey"></div>
+      </section>
+      <section class="card s4" aria-label="Risk radar">
+        <h3>Risk radar</h3>
+        <div id="radar" class="radar"></div>
+        <ul id="riskList" class="risks"></ul>
+      </section>
+      <section class="card s4" aria-label="Trust check">
+        <h3>Trust check</h3>
+        <div class="counts" id="counts"></div>
+        <div class="stats" id="stats"></div>
+        <p id="trust" class="trust"></p>
+      </section>
+
+      <section class="card s12" aria-labelledby="path-h">
+        <h3 id="path-h">Fastest path to ready</h3>
+        <p class="muted small" id="pathNote"></p>
+        <div id="path" class="path"></div>
+      </section>
+
+      <section class="card s5" aria-labelledby="orig-h">
+        <h3 id="orig-h">Original request</h3>
+        <p class="muted small">Highlights show the exact words each point is based on.</p>
+        <div id="orig" class="orig"></div>
+        <div id="replyShown" hidden><h3 class="mt">Client reply</h3><div id="replyOrig" class="orig"></div></div>
+      </section>
+      <section class="card s7" aria-labelledby="rev-h">
+        <h3 id="rev-h">Review</h3>
+        <div id="cov" class="cov" role="group" aria-label="Filter by area"></div>
+        <div class="tabs" role="group" aria-label="Filter by status">
+          <button class="tab on" data-f="all" type="button">All</button>
+          <button class="tab" data-f="confirmed" type="button">Confirmed</button>
+          <button class="tab" data-f="unclear" type="button">Unclear</button>
+          <button class="tab" data-f="missing" type="button">Missing</button>
+          <span id="catNote" class="small muted"></span>
+        </div>
+        <ul id="items" class="items"></ul>
+      </section>
+
+      <section class="card s12" aria-labelledby="out-h">
+        <h3 id="out-h">Your draft (edit freely, then copy)</h3>
+        <div class="grid3">
+          <div><div class="oh"><label for="brief">Brief</label><button class="btn small-btn" data-copy="brief" type="button">Copy</button></div><textarea id="brief" rows="15"></textarea></div>
+          <div><div class="oh"><label for="checklist">Deliverables checklist</label><button class="btn small-btn" data-copy="checklist" type="button">Copy</button></div><textarea id="checklist" rows="15"></textarea></div>
+          <div><div class="oh"><label for="questions">Questions for the client</label><button class="btn small-btn" data-copy="questions" type="button">Copy</button></div><textarea id="questions" rows="15"></textarea></div>
+        </div>
+        <div class="row"><button id="copyAll" class="btn primary" type="button">Copy everything</button><span id="copied" class="small ok" role="status" aria-live="polite"></span></div>
+      </section>
+
+      <section class="card s7" aria-labelledby="msg-h">
+        <h3 id="msg-h">Ready-to-send message to the client</h3>
+        <div class="tabs" role="group" aria-label="Message tone">
+          <button class="tab on" data-tone="friendly" type="button">Friendly</button>
+          <button class="tab" data-tone="formal" type="button">Formal</button>
+          <button class="tab" data-tone="short" type="button">Short</button>
+        </div>
+        <label for="msg" class="sr">Message to the client</label>
+        <textarea id="msg" rows="9"></textarea>
+        <div class="row">
+          <button id="copyMsg" class="btn primary" type="button">Copy message</button>
+          <a id="wa" class="btn" target="_blank" rel="noopener">Open in WhatsApp</a>
+          <a id="mail" class="btn">Open in email</a>
+        </div>
+      </section>
+      <section class="card s5" aria-labelledby="rep-h">
+        <h3 id="rep-h">Client answered? Add their reply</h3>
+        <p class="muted small">Resolved gaps move to Confirmed and the readiness score updates.</p>
+        <label for="reply" class="sr">Client reply</label>
+        <textarea id="reply" rows="6" maxlength="6000" placeholder="Example: Budget is ₹30,000, 4 pages, deadline 10 November."></textarea>
+        <div class="row"><button id="reanalyse" class="btn primary" type="button">Re-analyse with reply</button></div>
+      </section>
+
+      <details class="card s12" id="logCard" hidden>
+        <summary>Verification log: AI claims rejected by the quote check</summary>
+        <ul id="log" class="log"></ul>
+      </details>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p>How it works: an AI model proposes points with exact quotes, then code checks every quote against the original text and drops anything it cannot find. Only confirmed details go into the brief. Requests are not stored. Built by Lone Byte for CodeAstra India 2026 (AI assistance disclosed in the README).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
